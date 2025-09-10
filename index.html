@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Indian Economy Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f4f4f4;
+            color: #333;
+        }
+
+        header {
+            background-color: #0a3d62;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        section {
+            max-width: 1000px;
+            margin: 30px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .cards {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .card {
+            flex: 1 1 30%;
+            background: #dff9fb;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            color: #130f40;
+        }
+
+        canvas {
+            width: 100% !important;
+            max-width: 600px;
+            height: auto !important;
+            margin: 20px auto;
+            display: block;
+        }
+
+        ul {
+            padding-left: 20px;
+            line-height: 1.6;
+        }
+
+        footer {
+            background-color: #0a3d62;
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Indian Economy Dashboard</h1>
+    <p>Explore key sectors, features, and characteristics</p>
+</header>
+
+<section class="overview">
+    <h2>Overview</h2>
+    <p>
+        The Indian economy is a mixed economy and one of the fastest-growing in the world. It is characterized by a
+        combination of agriculture, industry, and a dominant services sector. With a large youth population and a thriving
+        digital economy, India holds immense growth potential.
+    </p>
+</section>
+
+<section class="sectors">
+    <h2>Key Sectors</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>Agriculture</h3>
+            <p>Employs 40% of the population and contributes about 18% to GDP. Major crops include rice, wheat, and sugarcane.</p>
+        </div>
+        <div class="card">
+            <h3>Industry</h3>
+            <p>Accounts for about 27% of GDP. Includes manufacturing, mining, construction, and energy sectors.</p>
+        </div>
+        <div class="card">
+            <h3>Services</h3>
+            <p>Largest contributor to GDP (around 55%). Includes IT, finance, telecommunications, and tourism.</p>
+        </div>
+    </div>
+</section>
+
+<section class="charts">
+    <h2>Sector-wise GDP Contribution (2024)</h2>
+    <canvas id="gdpChart"></canvas>
+</section>
+
+<section class="features">
+    <h2>Unique Characteristics of the Indian Economy</h2>
+    <ul>
+        <li><strong>Demographic Dividend:</strong> Over 65% of the population is under 35 years of age.</li>
+        <li><strong>Large Domestic Market:</strong> Driven by a growing middle class and urbanization.</li>
+        <li><strong>Diversity:</strong> Multilingual, multi-religious society with a wide range of economic activities.</li>
+        <li><strong>Digital Transformation:</strong> Growth in fintech, UPI, and e-governance initiatives.</li>
+        <li><strong>Startup Ecosystem:</strong> Third-largest startup hub globally with over 100 unicorns.</li>
+    </ul>
+</section>
+
+<footer>
+    <p>&copy; 2025 Indian Economy Dashboard</p>
+</footer>
+
+<script>
+    const ctx = document.getElementById('gdpChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'pie',
+        data: {
+            labels: ['Agriculture', 'Industry', 'Services'],
+            datasets: [{
+                label: 'GDP Contribution',
+                data: [18, 27, 55],
+                backgroundColor: [
+                    'rgba(46, 204, 113, 0.7)',
+                    'rgba(241, 196, 15, 0.7)',
+                    'rgba(52, 152, 219, 0.7)'
+                ],
+                borderColor: [
+                    'rgba(46, 204, 113, 1)',
+                    'rgba(241, 196, 15, 1)',
+                    'rgba(52, 152, 219, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'top'
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
